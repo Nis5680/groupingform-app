@@ -1,10 +1,27 @@
 <h1>Form Grouping in Reactive Forms</h1>
 <form [formGroup]="profileform" (ngSubmit)="onSubmit()">
   <input type="text" placeholder="Enter Name" formControlName="name" /><br /><br />
+  @if(name?.hasError('required')) {
+    <span class="error" style="color:red">Name is required.</span><br /><br />
+  }
+  @if(name?.invalid && (name?.dirty || name?.touched)) {
+    <span class="error" style="color:red">Name is invalid.</span><br /><br />
+  }
   <input type="text" placeholder="Enter Password" formControlName="password" /><br /><br />
+  @if(password?.hasError('required')) {
+    <span class="error" style="color:red">Password is required.</span><br /><br />
+  }
+  @if(password?.invalid && (password?.dirty || password?.touched)) {
+    <span class="error" style="color:red">Password is invalid.</span><br /><br />
+  }
   <input type="text" placeholder="Enter Email" formControlName="email" /><br /><br />
+  @if(email?.hasError('required')) {
+    <span class="error" style="color:red">Email is required.</span><br /><br />
+  }
+  @if(email?.invalid && (email?.dirty || email?.touched)) {
+    <span class="error" style="color:red">Email is invalid.</span><br /><br />
+  }
   <button type="submit">Submit</button>
-  <button type="button" (click)="selvalue()">Set</button>
   <h3>name: {{ x }}</h3>
   <h3>email: {{ y }}</h3>
   <h3>password: {{ z }}</h3>
